@@ -29,6 +29,7 @@ local require_gpu = {
 }
 
 function require_gpu.slurm_job_submit(job_desc, part_list, submit_uid) -- luacheck: ignore
+	local partition = job_desc.partition or ""
 	local tres_vals = {
 		tres_per_job = job_desc.tres_per_job or false,
 		tres_per_node = job_desc.tres_per_node or false,
@@ -37,11 +38,11 @@ function require_gpu.slurm_job_submit(job_desc, part_list, submit_uid) -- luache
 	}
 	local gpu_requested = false
 
-	if not require_gpu.is_partition_exempt(job_desc.partition) then
+	if not require_gpu.is_partition_exempt(partition) then
 		for tres_name,tres_value in pairs(tres_vals) do
 			if tres_value then
 				if string.find(tres_value, "gpu:0") then
-					slurm.log_user("You may not submit a job not requesting GPUs in a non-CPU partition. " .. tres_name .. " string: " .. tres_value .. ", partition: " .. job_desc.partition)
+					slurm.log_user("You may not submit a job not requesting GPUs in a non-CPU partition. " .. tres_name .. " string: " .. tres_value .. ", partition: " .. partition)
 					return slurm.ERROR
 				end
 				if string.find(tres_value, "gpu") then
@@ -50,7 +51,7 @@ function require_gpu.slurm_job_submit(job_desc, part_list, submit_uid) -- luache
 			end
 		end
 		if not gpu_requested then
-			slurm.log_user("Cannot find GPU specification, you may not submit a job not requesting GPUs in a non-CPU partition, partition: " .. job_desc.partition)
+			slurm.log_user("Cannot find GPU specification, you may not submit a job not requesting GPUs in a non-CPU partition, partition: " .. partition)
 			return slurm.ERROR
 		end
 	end
@@ -62,9 +63,11 @@ function require_gpu.slurm_job_modify(job_desc, job_rec, part_list, modify_uid) 
 end
 
 function require_gpu.is_partition_exempt(partition)
+	if not partition then return false end
+
 	for _,part_name in ipairs(require_gpu.exclude_partitions)
 	do
-		if string.find(partition, part_name) then return true end
+		if string.find(partition, part_name, 1, true) then return true end
 	end
 	return false
 end
