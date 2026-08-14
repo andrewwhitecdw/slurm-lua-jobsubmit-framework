@@ -56,7 +56,7 @@ function job_info._job_info(job_desc, part_list, submit_uid) -- luacheck: ignore
   }
 
   local empty_vars=""
-  for _, name in pairs(attr_names) do
+  for _, name in ipairs(attr_names) do
     if job_desc[name] ~= nil then
       slurm.log_user("VAR="..name.." val="..tostring(job_desc[name]))
     else
