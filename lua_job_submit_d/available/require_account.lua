@@ -41,5 +41,3 @@ function require_account.slurm_job_modify(job_desc, job_rec, part_list, modify_u
 end
 
 return require_account
-
--- return slurm.SUCCESS
