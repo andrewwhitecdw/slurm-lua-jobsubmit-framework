@@ -28,7 +28,7 @@ function require_account.slurm_job_submit(job_desc, part_list, submit_uid) -- lu
     -- Error if account not set
     if not job_desc.account then
         slurm.log_user("You forgot to specify which account you want to use.")
-        slurm.log_user("You can get the list of accounts which you have access to runnign this:")
+        slurm.log_user("You can get the list of accounts which you have access to running this:")
         slurm.log_user(" sacctmgr -nP show assoc where user=$(whoami) format=account")
         return slurm.ESLURM_INVALID_ACCOUNT
     end
