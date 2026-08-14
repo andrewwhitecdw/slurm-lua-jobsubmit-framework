@@ -198,7 +198,7 @@ function auto_onboard.slurm_job_submit(job_desc, part_list, submit_uid) -- luach
   auto_onboard.load_account_map()
 
   -- Get list of accounts the user SHOULD be onboarded to
-  for group in user_groups:gmatch("%s+([^%s]+)") do
+  for group in user_groups:gmatch("%S+") do
     if auto_onboard.account_map[group] then
       accounts_to_onboard:add(auto_onboard.account_map[group])
     end
