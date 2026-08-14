@@ -189,8 +189,9 @@ function restrict_interactive.slurm_job_submit(job_desc, part_list, submit_uid) 
   end
 
   local part = job_desc.partition or 'DEFAULT'
+  local tl = job_desc.time_limit or 'unset'
   restrict_interactive.log("restrict_interactive lua plugin: partition(s) ".. part ..". INTERACTIVE job asked for "
-    .. job_desc.time_limit ..". ALLOW.")
+    .. tl ..". ALLOW.")
   return slurm.SUCCESS
 end
 
@@ -229,8 +230,9 @@ function restrict_interactive.slurm_job_modify(job_desc, job_rec, part_list, mod
   end
   if restrict_interactive.debug ~= 0 then
     local part = job_desc.partition or 'DEFAULT'
+    local tl = job_desc.time_limit or job_rec.time_limit or 'unset'
     slurm.log_info("restrict_interactive lua plugin: partition ".. part ..". Job asked for "..
-      job_desc.time_limit ..". ALLOW.")
+      tl ..". ALLOW.")
   end
   return slurm.SUCCESS
 end
