@@ -106,7 +106,7 @@ function gpu_features.slurm_job_submit(job_desc, part_list, submit_uid)
 
             if feature_key == "gsp" and feature_value == "on" then
                 if job_desc.max_nodes ~= (2^32 - 2) and job_desc.max_nodes > 16 then
-                    if job_desc.account ~= "admin" then
+                    if not job_desc.account or not gpu_features._GPU_F_GSP_ACCOUNTS[job_desc.account] then
                         slurm.log_user("Can't request GSP RM to be enabled for more than 16 nodes. Number of nodes requested: %s", job_desc.max_nodes)
                         return slurm.ESLURM_ACCOUNTING_POLICY
                     end
