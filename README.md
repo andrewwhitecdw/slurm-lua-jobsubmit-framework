@@ -2,7 +2,7 @@
 
 This mini-framework allows you to have several lua scripts,
 running as a one jobsubmit SLURM plugin. The idea is simple:
-each script is a lus module and is just loaded by the framework script,
+each script is a lua module and is just loaded by the framework script,
 then executed. The first fail stops the checks execution chain.
 Modules are loading in an alphabetical order from `/etc/slurm/lua_job_submit_d`.
 
