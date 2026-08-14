@@ -39,7 +39,7 @@ function slurm_job_action(action, job_desc, job_rec, part_list, submit_uid) -- l
     end
 
     for _,fname in pairs(lst) do
-        local _, _, modname = string.find(fname, "([0-9a-zA-Z_-]+).lua$")
+        local _, _, modname = string.find(fname, "([0-9a-zA-Z_-]+)%.lua$")
         if modname ~= nil then
             slurm.log_info("start: "..modname)
             local m=require(lua_mod_dir..modname)
