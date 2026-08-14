@@ -40,7 +40,7 @@ function enrich_comments.to_json(hash)
     else
       not_first = true
     end
-    str = str.."\""..k.."\": ".."\""..tostring(v).."\""
+    str = str.."\""..k.."\": ".."\""..tostring(v):gsub('\\', '\\\\'):gsub('"', '\\"').."\""
   end
   return str.."}"
 end
