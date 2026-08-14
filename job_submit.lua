@@ -47,8 +47,13 @@ function slurm_job_action(action, job_desc, job_rec, part_list, submit_uid) -- l
               ret = m.slurm_job_submit(job_desc, part_list, submit_uid)
             else
               slurm.log_info("check "..modname)
-              ret = m.slurm_job_modify(job_desc, job_rec, part_list, submit_uid)
-              slurm.log_info("ret="..ret.." succes=("..slurm.SUCCESS..")")
+              if m.slurm_job_modify then
+                ret = m.slurm_job_modify(job_desc, job_rec, part_list, submit_uid)
+                slurm.log_info("ret="..ret.." succes=("..slurm.SUCCESS..")")
+              else
+                slurm.log_info("module "..modname.." lacks slurm_job_modify, skipping")
+                ret = slurm.SUCCESS
+              end
             end
             if ret ~= slurm.SUCCESS then
                 return ret
