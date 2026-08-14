@@ -29,10 +29,15 @@ lua_mod_dir = ""
 package.path = package.path .. ";" .. modules_dir.."/?.lua"
 
 function slurm_job_action(action, job_desc, job_rec, part_list, submit_uid) -- luacheck: ignore
-    local h = io.popen("ls -1 "..modules_dir.."/*.lua")
-    local data = h:read("*all")
+    local h, err = io.popen("ls -1 "..modules_dir.."/*.lua")
+    local data = ""
     local ret
-    h:close()
+    if h == nil then
+        slurm.log_info("Failed to list modules in "..modules_dir..": "..tostring(err))
+    else
+        data = h:read("*all") or ""
+        h:close()
+    end
     local lst = {}
     for i in data:gmatch("[^\r\n]+") do
         table.insert(lst,i)
